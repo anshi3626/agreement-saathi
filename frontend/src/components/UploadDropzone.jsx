@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { STRINGS } from "../lib/strings.js";
 
-export default function UploadDropzone({ onFiles, disabled }) {
+export default function UploadDropzone({ onFiles, disabled, language = "en" }) {
   const [isDragging, setIsDragging] = useState(false);
+  const t = STRINGS[language];
 
   function handleChange(event) {
     onFiles(Array.from(event.target.files));
@@ -57,13 +59,11 @@ export default function UploadDropzone({ onFiles, disabled }) {
       </span>
 
       <span className="block font-serif text-xl">
-        {isDragging ? "Drop files here" : "Upload agreement pages"}
+        {isDragging ? t.dropTitle : t.uploadTitle}
       </span>
-      <span className="mt-2 block text-sm text-ink/70">
-        PDF, or a photo (JPG or PNG) of each printed page. Up to 10 files.
-      </span>
+      <span className="mt-2 block text-sm text-ink/70">{t.uploadDesc}</span>
       <span className="mt-3 block text-sm font-medium text-civic group-hover:underline">
-        Choose files or drag them here
+        {t.uploadCta}
       </span>
     </label>
   );

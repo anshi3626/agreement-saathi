@@ -9,6 +9,7 @@ import SampleList from "./components/SampleList.jsx";
 import Summary from "./components/Summary.jsx";
 import UploadDropzone from "./components/UploadDropzone.jsx";
 import { analyzeDocuments, fetchSampleFile, fetchSamples } from "./lib/api.js";
+import { STRINGS } from "./lib/strings.js";
 
 const MAX_FILES = 10;
 const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
@@ -22,10 +23,12 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  const t = STRINGS[language];
+
   useEffect(() => {
     fetchSamples()
       .then(setSamples)
-      .catch(() => setError("Could not reach the server. Is the backend running?"));
+      .catch(() => setError(STRINGS.en.serverError));
   }, []);
 
   function addFiles(newFiles) {
@@ -70,9 +73,7 @@ export default function App() {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <header className="border-b border-rule pb-6">
         <h1 className="font-serif text-4xl">Agreement Saathi</h1>
-        <p className="mt-2 text-ink/70">
-          A plain-language reading of your rental or PG agreement.
-        </p>
+        <p className="mt-2 text-ink/70">{t.tagline}</p>
         <div className="mt-5">
           <Controls
             language={language}
@@ -88,24 +89,25 @@ export default function App() {
 
       <main className="mt-8 space-y-10">
         <section>
-          <h2 className="font-serif text-2xl">1. Try a sample</h2>
-          <p className="mt-1 text-sm text-ink/60">
-            Pick one to see how the app works.
-          </p>
+          <h2 className="font-serif text-2xl">{t.trySample}</h2>
+          <p className="mt-1 text-sm text-ink/60">{t.trySampleHint}</p>
           <div className="mt-4">
-            <SampleList samples={samples} onPick={loadSample} disabled={busy} />
+            <SampleList
+              samples={samples}
+              onPick={loadSample}
+              disabled={busy}
+              language={language}
+            />
           </div>
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl">2. Or upload your own</h2>
+          <h2 className="font-serif text-2xl">{t.uploadHeading}</h2>
           <div className="mt-4">
-            <UploadDropzone onFiles={addFiles} disabled={busy} />
+            <UploadDropzone onFiles={addFiles} disabled={busy} language={language} />
           </div>
 
-          <p className="mt-3 text-xs text-ink/60">
-            Documents are not stored on our server. They are processed by Google Gemini.
-          </p>
+          <p className="mt-3 text-xs text-ink/60">{t.privacy}</p>
 
           {files.length > 0 && (
             <ul className="mt-4 space-y-1 text-sm">
@@ -124,7 +126,7 @@ export default function App() {
               disabled={busy || files.length === 0}
               className="bg-civic px-5 py-2.5 text-paper disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {busy ? "Reading document..." : "Analyse document"}
+              {busy ? t.analysing : t.analyse}
             </button>
             {hasSomethingToClear && (
               <button
@@ -133,15 +135,13 @@ export default function App() {
                 disabled={busy}
                 className="border border-rule px-5 py-2.5 hover:border-ink disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Delete Document & Clear Session
+                {t.clear}
               </button>
             )}
           </div>
 
           {files.length === 0 && !busy && (
-            <p className="mt-3 text-sm text-ink/60">
-              Upload a file or pick a sample above to continue.
-            </p>
+            <p className="mt-3 text-sm text-ink/60">{t.hint}</p>
           )}
         </section>
 
@@ -163,7 +163,7 @@ export default function App() {
       </main>
 
       <footer className="mt-12 border-t border-rule pt-4 text-center text-xs text-ink/60">
-        Built with Claude and Gemini · Informational aid only
+        {t.footer}
       </footer>
     </div>
   );
