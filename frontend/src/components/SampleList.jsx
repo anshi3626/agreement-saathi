@@ -9,7 +9,7 @@ const TAGS = {
   "trap-pg": {
     key: "risky",
     tagClass: "bg-crimson/10 text-crimson ring-1 ring-crimson/20",
-    buttonClass: "bg-civic text-paper hover:opacity-90",
+    buttonClass: "bg-crimson text-paper hover:opacity-90",
   },
 };
 
