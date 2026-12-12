@@ -75,7 +75,7 @@ export default function App() {
         <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
           Agreement{" "}
           <span
-            className="text-amber font-semibold text-[1.15em]"
+            className="text-amber font-medium text-[1.15em]"
             style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
           >
             साथी
