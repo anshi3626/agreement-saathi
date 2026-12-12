@@ -4,7 +4,7 @@ const TAGS = {
   "fair-rental": {
     key: "safe",
     tagClass: "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200",
-    buttonClass: "border border-civic text-civic hover:bg-civic hover:text-paper",
+    buttonClass: "bg-emerald-700 text-paper hover:opacity-90",
   },
   "trap-pg": {
     key: "risky",
