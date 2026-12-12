@@ -90,7 +90,7 @@ export default function App() {
         <section>
           <h2 className="font-serif text-2xl">1. Try a sample</h2>
           <p className="mt-1 text-sm text-ink/60">
-            Ek click mein dekho app kaise kaam karta hai.
+            Pick one to see how the app works.
           </p>
           <div className="mt-4">
             <SampleList samples={samples} onPick={loadSample} disabled={busy} />
@@ -104,7 +104,7 @@ export default function App() {
           </div>
 
           <p className="mt-3 text-xs text-ink/60">
-            Documents server par store nahi hote. Ye Google Gemini se process hote hain.
+            Documents are not stored on our server. They are processed by Google Gemini.
           </p>
 
           {files.length > 0 && (
@@ -140,7 +140,7 @@ export default function App() {
 
           {files.length === 0 && !busy && (
             <p className="mt-3 text-sm text-ink/60">
-              Pehle koi file upload karo, ya upar se sample chuno.
+              Upload a file or pick a sample above to continue.
             </p>
           )}
         </section>

@@ -57,13 +57,13 @@ export default function UploadDropzone({ onFiles, disabled }) {
       </span>
 
       <span className="block font-serif text-xl">
-        {isDragging ? "Yahan chhodo" : "Upload agreement pages"}
+        {isDragging ? "Drop files here" : "Upload agreement pages"}
       </span>
       <span className="mt-2 block text-sm text-ink/70">
-        PDF, ya har printed page ki photo (JPG ya PNG). Zyada se zyada 10 files.
+        PDF, or a photo (JPG or PNG) of each printed page. Up to 10 files.
       </span>
       <span className="mt-3 block text-sm font-medium text-civic group-hover:underline">
-        Files chuno ya yahan drag karo
+        Choose files or drag them here
       </span>
     </label>
   );
