@@ -12,6 +12,6 @@ services:
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: CORS_ORIGIN
-        value: https://your-app.vercel.app
+        value: https://agreement-saathi.vercel.app
       - key: MAX_UPLOAD_MB
         value: "15"
