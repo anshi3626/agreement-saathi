@@ -24,7 +24,8 @@ The app focuses on **rental and PG agreements** because they are a common, high-
 
 ## How AI is used
 
-- **Model:** Google Gemini (`gemini-3.5-flash-lite` by default, set with `GEMINI_MODEL`). The model reads the PDF or photos directly, so no separate OCR step is needed.
+- **Primary model:** Google Gemini (`gemini-3.5-flash-lite` by default, set with `GEMINI_MODEL`). The model reads the PDF or photos directly, so no separate OCR step is needed.
+- **Fallback models:** if the primary model is busy, the app retries with a second Gemini model (set with `GEMINI_FALLBACK_MODEL`). If both Gemini models are busy and the upload is only photos, the app tries NVIDIA's vision model (`NVIDIA_MODEL`, with `NVIDIA_API_KEY`). PDFs are not sent to NVIDIA.
 - **Two prompts** in `backend/config/prompts.js`:
   - *Extraction prompt*: returns structured JSON (summary, key facts, checklist, risks), and requires a verbatim quote and page number for each fact.
   - *Q&A prompt*: answers only from the document, with a quote, and replies "The document doesn't say." when the answer is not in it.
@@ -47,7 +48,7 @@ rent-clarity/
 │   │   ├── analyze.js           # POST /api/analyze
 │   │   ├── chat.js              # POST /api/chat
 │   │   └── samples.js           # GET /api/samples
-│   ├── services/gemini.js       # Gemini client and file handling
+│   ├── services/gemini.js       # Gemini and NVIDIA clients, fallback logic
 │   ├── samples/                 # Two sample agreements (synthetic)
 │   ├── server.js
 │   └── render.yaml
@@ -87,21 +88,21 @@ Open `http://localhost:5173`. Vite forwards `/api` requests to the backend, so n
 
 ## Deployment
 
-- **Render (backend):** root directory `backend`, start command `node server.js`. Set `GEMINI_API_KEY`, `GEMINI_MODEL` and `CORS_ORIGIN` (your Vercel URL) in the dashboard.
+- **Render (backend):** root directory `backend`, start command `node server.js`. Set `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `NVIDIA_API_KEY`, `NVIDIA_MODEL` and `CORS_ORIGIN` (your Vercel URL) in the dashboard.
 - **Vercel (frontend):** root directory `frontend`. Set `VITE_API_BASE_URL` to your Render URL.
 
 ## Privacy
 
-- Uploaded documents are sent to the Google Gemini API to produce the answer, as with any cloud AI service. The app itself does not store them.
+- Uploaded documents are sent to the Google Gemini API to produce the answer, as with any cloud AI service. If Gemini is busy and the upload is a photo, the photo may be sent to NVIDIA's API as a backup. PDFs are only sent to Google Gemini. The app itself does not store them.
 - Nothing is written to a database or to disk on the server. Uploads are held in memory for the request.
 - The sample agreements are invented for testing. Do not upload real personal documents to a demo deployment.
 
 ## AI disclosure
 
-This project was built with the help of **Claude** (Anthropic), used as an AI coding assistant for planning, writing and reviewing the code. The product's document analysis is powered by Google Gemini, as described above.
+This project was built with the help of **Claude** (Anthropic), used as an AI coding assistant for planning, writing and reviewing the code. The product's document analysis is powered by Google Gemini, with NVIDIA's vision model as a backup for photos, as described above.
 
 ## Limitations and next steps
 
 - Rental and PG agreements only, in English and Hindi.
 - Quotes are not verified automatically, so a reviewer should check them.
-- Possible next steps: compare two versions of an agreement, support more document types, and add automatic quote matching.
+- Possible next steps: compare two versions of an agreement, support more document types, add automatic quote matching, and support PDF input for the NVIDIA backup.
