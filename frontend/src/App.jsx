@@ -72,7 +72,15 @@ export default function App() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <header className="border-b border-rule pb-6">
-        <h1 className="font-serif text-4xl">Agreement Saathi</h1>
+        <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
+          Agreement{" "}
+          <span
+            className="text-amber font-semibold text-[1.15em]"
+            style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+          >
+            साथी
+          </span>
+        </h1>
         <p className="mt-2 text-ink/70">{t.tagline}</p>
         <div className="mt-5">
           <Controls
