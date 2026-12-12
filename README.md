@@ -6,7 +6,7 @@ A plain-language reader for Indian rental and PG agreements. Upload a PDF or pho
 
 **Built for:** students, migrants and parents who are signing a rental or PG agreement in a city they don't know, and who may read more comfortably in Hindi.
 
-**Live app:** _(added after deployment)_
+**Live app:** https://agreement-saathi.vercel.app
 
 ## What it does
 
