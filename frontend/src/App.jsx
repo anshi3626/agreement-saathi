@@ -64,6 +64,8 @@ export default function App() {
     setError("");
   }
 
+  const hasSomethingToClear = files.length > 0 || analysis !== null;
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <header className="border-b border-rule pb-6">
@@ -86,10 +88,24 @@ export default function App() {
 
       <main className="mt-8 space-y-10">
         <section>
-          <h2 className="font-serif text-2xl">1. Your document</h2>
+          <h2 className="font-serif text-2xl">1. Try a sample</h2>
+          <p className="mt-1 text-sm text-ink/60">
+            Ek click mein dekho app kaise kaam karta hai.
+          </p>
+          <div className="mt-4">
+            <SampleList samples={samples} onPick={loadSample} disabled={busy} />
+          </div>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-2xl">2. Or upload your own</h2>
           <div className="mt-4">
             <UploadDropzone onFiles={addFiles} disabled={busy} />
           </div>
+
+          <p className="mt-3 text-xs text-ink/60">
+            Documents server par store nahi hote. Ye Google Gemini se process hote hain.
+          </p>
 
           {files.length > 0 && (
             <ul className="mt-4 space-y-1 text-sm">
@@ -101,31 +117,32 @@ export default function App() {
             </ul>
           )}
 
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={analyse}
               disabled={busy || files.length === 0}
-              className="bg-civic px-5 py-2.5 text-paper disabled:opacity-40"
+              className="bg-civic px-5 py-2.5 text-paper disabled:cursor-not-allowed disabled:opacity-40"
             >
               {busy ? "Reading document..." : "Analyse document"}
             </button>
-            <button
-              type="button"
-              onClick={clearSession}
-              disabled={busy || (files.length === 0 && !analysis)}
-              className="border border-rule px-5 py-2.5 hover:border-ink disabled:opacity-40"
-            >
-              Delete Document & Clear Session
-            </button>
+            {hasSomethingToClear && (
+              <button
+                type="button"
+                onClick={clearSession}
+                disabled={busy}
+                className="border border-rule px-5 py-2.5 hover:border-ink disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Delete Document & Clear Session
+              </button>
+            )}
           </div>
-        </section>
 
-        <section>
-          <h2 className="font-serif text-2xl">2. Or try a sample</h2>
-          <div className="mt-4">
-            <SampleList samples={samples} onPick={loadSample} disabled={busy} />
-          </div>
+          {files.length === 0 && !busy && (
+            <p className="mt-3 text-sm text-ink/60">
+              Pehle koi file upload karo, ya upar se sample chuno.
+            </p>
+          )}
         </section>
 
         {error && (
@@ -144,6 +161,10 @@ export default function App() {
           </>
         )}
       </main>
+
+      <footer className="mt-12 border-t border-rule pt-4 text-center text-xs text-ink/60">
+        Built with Claude and Gemini · Informational aid only
+      </footer>
     </div>
   );
 }
