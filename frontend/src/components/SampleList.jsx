@@ -27,7 +27,7 @@ export default function SampleList({ samples, onPick, disabled, language = "en" 
                 {tag ? t[tag.key] : t.sampleTag}
               </span>
               <p className="mt-3 font-serif text-lg">{sample.title}</p>
-              <p className="mt-1 text-sm text-ink/70">{description}</p>
+              <p className="mt-1 text-sm text-pretty text-ink/70">{description}</p>
             </div>
             <button
               type="button"
