@@ -4,7 +4,8 @@ export const STRINGS = {
     trySample: "1. Try a sample",
     trySampleHint: "Pick one to see how the app works.",
     uploadHeading: "2. Or upload your own",
-    privacy: "Documents are not stored on our server. They are processed by Google Gemini.",
+    privacy:
+      "Documents are not stored on our server. They are processed by Google Gemini (photos may use NVIDIA as a backup).",
     analyse: "Analyse document",
     analysing: "Reading document...",
     clear: "Delete Document & Clear Session",
@@ -25,7 +26,8 @@ export const STRINGS = {
     trySample: "1. कोई सैंपल आज़माएँ",
     trySampleHint: "ऐप कैसे काम करता है, यह देखने के लिए कोई एक चुनें।",
     uploadHeading: "2. या अपना दस्तावेज़ अपलोड करें",
-    privacy: "दस्तावेज़ हमारे सर्वर पर स्टोर नहीं होते। उन्हें Google Gemini द्वारा प्रोसेस किया जाता है।",
+    privacy:
+      "दस्तावेज़ हमारे सर्वर पर स्टोर नहीं होते। उन्हें Google Gemini द्वारा प्रोसेस किया जाता है (फ़ोटो के लिए NVIDIA बैकअप के रूप में)।",
     analyse: "दस्तावेज़ का विश्लेषण करें",
     analysing: "दस्तावेज़ पढ़ा जा रहा है...",
     clear: "दस्तावेज़ हटाएँ और सेशन साफ़ करें",
