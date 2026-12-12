@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
+import Chat from "./components/Chat.jsx";
+import Checklist from "./components/Checklist.jsx";
 import Controls from "./components/Controls.jsx";
+import Disclaimer from "./components/Disclaimer.jsx";
+import KeyFacts from "./components/KeyFacts.jsx";
+import Risks from "./components/Risks.jsx";
 import SampleList from "./components/SampleList.jsx";
+import Summary from "./components/Summary.jsx";
 import UploadDropzone from "./components/UploadDropzone.jsx";
 import { analyzeDocuments, fetchSampleFile, fetchSamples } from "./lib/api.js";
 
@@ -52,6 +58,7 @@ export default function App() {
   }
 
   function clearSession() {
+    window.speechSynthesis?.cancel();
     setFiles([]);
     setAnalysis(null);
     setError("");
@@ -62,8 +69,7 @@ export default function App() {
       <header className="border-b border-rule pb-6">
         <h1 className="font-serif text-4xl">Rent Clarity</h1>
         <p className="mt-2 text-ink/70">
-          A plain-language reading of your rental or PG agreement. This is an
-          informational aid, not legal advice.
+          A plain-language reading of your rental or PG agreement.
         </p>
         <div className="mt-5">
           <Controls
@@ -74,6 +80,10 @@ export default function App() {
           />
         </div>
       </header>
+
+      <div className="mt-6">
+        <Disclaimer language={language} />
+      </div>
 
       <main className="mt-8 space-y-10">
         <section>
@@ -126,9 +136,13 @@ export default function App() {
         )}
 
         {analysis && (
-          <p className="text-sm text-ink/80">
-            Detected as: <span className="font-medium">{analysis.documentType}</span>
-          </p>
+          <>
+            <Summary analysis={analysis} language={language} simpleMode={simpleMode} />
+            <Risks risks={analysis.risks} language={language} />
+            <KeyFacts keyFacts={analysis.keyFacts} language={language} />
+            <Checklist items={analysis.checklist} language={language} />
+            <Chat files={files} language={language} />
+          </>
         )}
       </main>
     </div>

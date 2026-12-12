@@ -27,3 +27,10 @@ export function analyzeDocuments(files) {
   files.forEach((file) => form.append("files", file));
   return request("/api/analyze", { method: "POST", body: form });
 }
+
+export function askQuestion(files, question) {
+  const form = new FormData();
+  files.forEach((file) => form.append("files", file));
+  form.append("question", question);
+  return request("/api/chat", { method: "POST", body: form });
+}
