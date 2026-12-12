@@ -98,7 +98,7 @@ export default function App() {
       <main className="mt-8 space-y-10">
         <section>
           <h2 className="font-serif text-2xl">{t.trySample}</h2>
-          <p className="mt-1 text-sm text-ink/60">{t.trySampleHint}</p>
+          <p className="mt-1 text-sm text-ink/70">{t.trySampleHint}</p>
           <div className="mt-4">
             <SampleList
               samples={samples}
@@ -115,7 +115,7 @@ export default function App() {
             <UploadDropzone onFiles={addFiles} disabled={busy} language={language} />
           </div>
 
-          <p className="mt-3 text-xs text-ink/60">{t.privacy}</p>
+          <p className="mt-3 text-xs text-ink/70">{t.privacy}</p>
 
           {files.length > 0 && (
             <ul className="mt-4 space-y-1 text-sm">
@@ -149,7 +149,7 @@ export default function App() {
           </div>
 
           {files.length === 0 && !busy && (
-            <p className="mt-3 text-sm text-ink/60">{t.hint}</p>
+            <p className="mt-3 text-sm text-ink/70">{t.hint}</p>
           )}
         </section>
 
@@ -170,7 +170,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-12 border-t border-rule pt-4 text-center text-xs text-ink/60">
+      <footer className="mt-12 border-t border-rule pt-4 text-center text-xs text-ink/70">
         {t.footer}
       </footer>
     </div>
