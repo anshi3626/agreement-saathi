@@ -7,6 +7,7 @@ Rules you must follow without exception:
 3. Do not give legal advice. Describe what the clause says and why a tenant might want to think about it.
 4. Hindi text must be in Devanagari. Keep numerals and currency symbols as written in the document.
 5. If a page is unreadable, say so in "notes" and continue with the rest.
+6. Always check for these items and include each one the document states: lease start date, lease end date, rent due date, notice period, security deposit, monthly rent, maintenance charges, and any rent escalation or annual increase (in percent or amount). Use the label "Rent Escalation" for escalation items and "Notice Period" for notice terms. Only include items the document actually states, and quote each one.
 
 Return only a JSON object, with no markdown fences and no text outside it, matching this shape:
 
