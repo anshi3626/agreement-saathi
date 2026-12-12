@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: rent-clarity-api
+    name: agreement-saathi-api
     runtime: node
     rootDir: backend
     buildCommand: npm install

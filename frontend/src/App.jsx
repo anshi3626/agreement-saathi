@@ -67,7 +67,7 @@ export default function App() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <header className="border-b border-rule pb-6">
-        <h1 className="font-serif text-4xl">Rent Clarity</h1>
+        <h1 className="font-serif text-4xl">Agreement Saathi</h1>
         <p className="mt-2 text-ink/70">
           A plain-language reading of your rental or PG agreement.
         </p>
@@ -79,11 +79,10 @@ export default function App() {
             onSimpleMode={setSimpleMode}
           />
         </div>
+        <div className="mt-6">
+          <Disclaimer language={language} />
+        </div>
       </header>
-
-      <div className="mt-6">
-        <Disclaimer language={language} />
-      </div>
 
       <main className="mt-8 space-y-10">
         <section>
