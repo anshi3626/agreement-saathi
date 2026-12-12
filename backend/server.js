@@ -31,5 +31,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(port, () => {
-  console.log(`Rent Clarity API running on http://localhost:${port}`);
+  console.log(`Agreement Saathi API running on http://localhost:${port}`);
 });
