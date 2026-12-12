@@ -10,7 +10,7 @@ A plain-language reader for Indian rental and PG agreements. Upload a PDF or pho
 
 ## What it does
 
-1. **Upload:** a PDF with 2 or more pages, or several photos of printed pages (JPG or PNG). Two built-in sample agreements are included for a one-click test: a fair leave and license agreement, and a PG agreement with hidden traps.
+1. **Upload:** a PDF with 2 or more pages, or several photos of printed pages (JPG or PNG). Two built-in sample agreements are included for a one-click test: a fair leave and license agreement, and a PG agreement with hidden traps. Click **Try this** on either sample card.
 2. **Summary:** a plain-language summary in English or Hindi, with a Simple Mode for very short sentences. Read-aloud is supported in both languages through the browser's Web Speech API.
 3. **Key facts:** dates and deadlines, amounts, tenant obligations, and consequences. Each item shows the exact quote from the document and its page number. Dates can be downloaded as a `.ics` calendar file.
 4. **Risky clauses:** unusual or one-sided terms (for example, a lock-in with full deposit forfeiture, or entry without notice), each with a plain-language reason.
@@ -30,6 +30,12 @@ The app focuses on **rental and PG agreements** because they are a common, high-
   - *Extraction prompt*: returns structured JSON (summary, key facts, checklist, risks), and requires a verbatim quote and page number for each fact.
   - *Q&A prompt*: answers only from the document, with a quote, and replies "The document doesn't say." when the answer is not in it.
 - **Guardrails:** the model runs at low temperature (0.2), is asked for JSON output in extraction mode, and is told not to use general legal knowledge.
+
+## When the AI gets it wrong
+
+- **Quotes and page numbers:** every answer quotes the document with its page number, so users can check it against the original.
+- **Not a professional:** the app is not a substitute for a lawyer or other expert. The disclaimer says so on every page.
+- **Fallback:** if the primary model is busy, the app falls back to a second model, and then to a vision model for photos.
 - **Known limitations:** quotes are not checked automatically against the document text, so users should verify the quoted line before relying on an answer. Very blurry photos may produce incomplete results. Output can vary slightly between runs.
 
 ## Tech stack
@@ -101,8 +107,9 @@ Open `http://localhost:5173`. Vite forwards `/api` requests to the backend, so n
 
 This project was built with the help of **Claude** (Anthropic), used as an AI coding assistant for planning, writing and reviewing the code. The product's document analysis is powered by Google Gemini, with NVIDIA's vision model as a backup for photos, as described above.
 
-## Limitations and next steps
+## Next steps
 
-- Rental and PG agreements only, in English and Hindi.
-- Quotes are not verified automatically, so a reviewer should check them.
-- Possible next steps: compare two versions of an agreement, support more document types, add automatic quote matching, and support PDF input for the NVIDIA backup.
+- Compare two versions of an agreement and explain what changed.
+- Support more document types, such as bank letters and insurance policies.
+- Add automatic quote matching against the document text.
+- Support PDF input for the NVIDIA backup, by converting pages to images.
