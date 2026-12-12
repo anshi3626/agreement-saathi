@@ -68,7 +68,7 @@ export default function KeyFacts({ keyFacts, language }) {
   const calendarDates = keyFacts.dates.filter((item) => !Number.isNaN(new Date(item.value).getTime()));
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-10">
       <h2 className="font-serif text-2xl">{t("Key facts", language)}</h2>
 
       {sections.map(({ key, title }) => {
@@ -77,20 +77,23 @@ export default function KeyFacts({ keyFacts, language }) {
 
         return (
           <div key={key}>
-            <h3 className="border-b border-rule pb-1 font-serif text-lg">{t(title, language)}</h3>
-            <ul className="mt-3 space-y-4 text-sm">
+            <h3 className="border-b border-rule pb-2 font-serif text-lg">{t(title, language)}</h3>
+            <ul className="mt-4 space-y-5 text-sm">
               {items.map((item, index) => (
                 <li key={index}>
                   {item.label ? (
-                    <p>
+                    <p className="leading-relaxed">
                       <span className="font-medium">{t(item.label, language)}:</span> {item.value}
                     </p>
                   ) : (
-                    <p>{item.text}</p>
+                    <p className="leading-relaxed">{item.text}</p>
                   )}
-                  <p className="mt-1 italic text-ink/60">
-                    "{item.quote}" ({t("Page", language)} {item.page})
-                  </p>
+                  <blockquote className="mt-2 border-l-2 border-rule pl-3">
+                    <p className="italic leading-relaxed text-ink/70">"{item.quote}"</p>
+                    <footer className="mt-1 text-xs text-ink/60">
+                      {t("Page", language)} {item.page}
+                    </footer>
+                  </blockquote>
                 </li>
               ))}
             </ul>
@@ -99,7 +102,7 @@ export default function KeyFacts({ keyFacts, language }) {
               <button
                 type="button"
                 onClick={() => downloadIcs(calendarDates)}
-                className="mt-4 border border-civic px-3 py-1.5 text-sm text-civic hover:bg-civic hover:text-paper"
+                className="mt-5 border border-civic px-3 py-1.5 text-sm text-civic hover:bg-civic hover:text-paper"
               >
                 {t("Add deadlines to calendar (.ics)", language)}
               </button>
